@@ -9,7 +9,10 @@
 
 
 
+
 <title>Houcheng Liu | Peking University - Homepage</title>
+<link rel="alternate" hreflang="en" href="https://leo77leo77.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://leo77leo77.github.io/zh.html">
 
 
 
@@ -17,7 +20,7 @@
 
 
 
-<meta property="og:locale" content="en">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Houcheng Liu | Peking University">
 <meta property="og:title" content="Houcheng Liu | Peking University">
 
@@ -56,6 +59,48 @@
 <link rel="stylesheet" href="assets/css/academicons.css">
 <link rel="stylesheet" href="assets/css/figures.css">
 <link rel="stylesheet" href="assets/css/pku.css">
+<style>
+  .masthead__menu { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+  #site-nav { min-width: 0; }
+  .language-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38rem;
+    color: #fff;
+    background: #67020ad9;
+    border: 1px solid #fffb;
+    border-radius: 18px;
+    padding: 0 .75rem;
+    min-height: 33px;
+    white-space: nowrap;
+    font: 600 14px/1.2 "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .language-switch:visited { color: #fff; }
+  .language-switch:hover, .language-switch:focus-visible {
+    color: var(--wine);
+    background-color: #fff;
+    text-decoration: none;
+  }
+  .language-switch:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  @media (min-width: 886px) and (max-width: 1279px) {
+    .greedy-nav .visible-links .home-brand { margin-right: .5em; }
+    .masthead__menu-item--lg { padding-right: .45rem; }
+    .greedy-nav .visible-links a:not(.home-brand) { margin: 0 .76rem; }
+  }
+  @media (max-width: 767px) {
+    .masthead__menu { gap: .42rem; }
+    .language-switch { padding: 0 .62rem; min-height: 34px; }
+  }
+  @media (max-width: 370px) {
+    .greedy-nav .visible-links .home-brand { font-size: 17px; gap: 6px; margin-right: 0; }
+    .masthead__inner-wrap { padding: 0 .7rem; }
+    .language-switch { padding: 0 .5rem; }
+  }
+  @media print { .language-switch { display: none; } }
+  
+</style>
+
 
   </head>
 
@@ -96,6 +141,14 @@
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      
+        <a class="language-switch" href="zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="中文">
+      
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M2.4 12h19.2"/>
+        </svg>
+        中文
+      </a>
     </div>
   </div>
 </div>
@@ -104,6 +157,7 @@
       
   <div class="sidebar sticky">
   
+
 
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
@@ -247,7 +301,7 @@
 
 <h1 id="publications"><svg class="site-icon" aria-hidden="true"><use href="#icon-BookOpenText"></use></svg> Publications</h1>
 
-<div class="paper-box" id="ramp">
+<div class="paper-box" id="ramp" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">IRPS 2027</div>
     
@@ -270,7 +324,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="retrust">
+<div class="paper-box" id="retrust" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">DATE 2027</div>
     
@@ -293,7 +347,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="cstic">
+<div class="paper-box" id="cstic" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">CSTIC 2027</div>
     
@@ -316,7 +370,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="hr2-puf">
+<div class="paper-box" id="hr2-puf" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">ICSICT 2026</div>
     
@@ -342,7 +396,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="icta">
+<div class="paper-box" id="icta" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">ICTA 2026</div>
     
@@ -365,7 +419,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="edtm-puf">
+<div class="paper-box" id="edtm-puf" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">EDTM 2026</div>
     
@@ -390,7 +444,7 @@
   </div>
 </div>
 
-<div class="paper-box" id="e4-cim">
+<div class="paper-box" id="e4-cim" lang="en">
   <div class="paper-box-image"><div>
     <div class="badge">EDTM 2026</div>
     
@@ -461,6 +515,27 @@
 
     <script src="assets/js/main.min.js"></script>
 <script>
+  // A normal link works without JS. For long pages, switch at the current section.
+  const languageSwitch = document.querySelector('.language-switch');
+  const alternate = location.protocol !== 'file:' && languageSwitch.hreflang === 'en'
+    ? './' : languageSwitch.getAttribute('href');
+  languageSwitch.href = alternate;
+  function preserveSection() {
+    let id = '';
+    if (window.scrollY > 80) {
+      const margin = document.querySelector('.masthead').offsetHeight + 36;
+      const sections = document.querySelectorAll('.page__content h1[id], .paper-box[id]');
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > margin) break;
+        id = section.id;
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) id = 'athletics';
+    }
+    languageSwitch.href = alternate + (id ? '#' + id : '');
+  }
+  languageSwitch.addEventListener('click', preserveSection);
+  languageSwitch.addEventListener('pointerdown', preserveSection);
+
   // Give every diagram a native-resolution view in the template lightbox.
   $('a[href^="images/"]').on('mfpChange', function (event, item) {
     if (!item || !item.src || !item.src.startsWith('images/papers/')) return;
